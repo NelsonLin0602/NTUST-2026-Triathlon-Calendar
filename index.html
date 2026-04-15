@@ -188,11 +188,49 @@
     /* ── Footer ── */
     footer { text-align:center; padding:24px; color:var(--muted); font-size:.82rem; border-top:1px solid var(--border); }
 
-    /* ── Desktop: slightly taller cells ── */
-    @media (min-width:600px) {
-      .day-cell { height:88px; padding:8px 6px 6px; }
-      .event-dot { width:9px; height:9px; }
+    /* ══════════════════════════════════
+       MOBILE  (< 768px) — dots only
+       ══════════════════════════════════ */
+    @media (max-width:767px) {
+      .event-tags { display:none; }
+      .event-dots { display:flex; }
+      .day-cell   { height:74px; overflow:hidden; }
+    }
+
+    /* ══════════════════════════════════
+       DESKTOP (≥ 768px) — text tags
+       ══════════════════════════════════ */
+    @media (min-width:768px) {
+      .event-dots { display:none; }
+      .event-tags { display:block; }
+
+      /* variable height — let content breathe */
+      .day-cell {
+        height:auto; min-height:108px; overflow:visible;
+        align-items:flex-start; padding:8px 7px 7px;
+        cursor:default;          /* cell itself not clickable on desktop */
+      }
+      .day-cell.has-events { cursor:default; }
+      .day-cell.has-events:hover  { background:inherit; }
+      .day-cell.has-events:active { background:inherit; }
+      .day-cell.today { background:#fff0fc !important; }
+
       .day-number { width:30px; height:30px; font-size:.92rem; }
+
+      /* Text event tags */
+      .event-tag {
+        display:block; font-size:.75rem; border-radius:5px;
+        padding:3px 6px; margin-top:4px; line-height:1.45;
+        border-left:3px solid transparent;
+        cursor:pointer; transition:filter .15s, transform .1s;
+        user-select:none;
+      }
+      .event-tag:hover  { filter:brightness(.91); transform:translateX(1px); }
+      .tag-measure  { background:#e3f2fd; color:#0d47a1; border-color:#1e88e5; }
+      .tag-survey   { background:#f3e5f5; color:#4a148c; border-color:#8e24aa; }
+      .tag-watch    { background:#fce4ec; color:#880e4f; border-color:#d81b60; }
+      .tag-fitness  { background:#e8f5e9; color:#1b5e20; border-color:#43a047; }
+      .tag-training { background:#fff3e0; color:#bf360c; border-color:#fb8c00; }
     }
   </style>
 </head>
@@ -448,8 +486,8 @@ function renderMonth({year,month,name}){
       cell.appendChild(lbl);
     }
 
-    // Colored dots (one per event)
     if(evList.length>0){
+      // ── Mobile: colored dots → cell tap opens sheet ──
       const dots = document.createElement('div');
       dots.className = 'event-dots';
       evList.forEach(ev => {
@@ -460,8 +498,25 @@ function renderMonth({year,month,name}){
       });
       cell.appendChild(dots);
 
-      // Click → day sheet
-      cell.addEventListener('click', () => openSheet(evList, month, d));
+      // Cell click only fires sheet on mobile
+      cell.addEventListener('click', () => {
+        if(window.innerWidth < 768) openSheet(evList, month, d);
+      });
+
+      // ── Desktop: text tags → click opens modal directly ──
+      const tagsDiv = document.createElement('div');
+      tagsDiv.className = 'event-tags';
+      evList.forEach(ev => {
+        const tag = document.createElement('span');
+        tag.className = `event-tag tag-${ev.type}`;
+        tag.textContent = ev.text;
+        tag.addEventListener('click', e => {
+          e.stopPropagation();
+          openModal(ev, month, d);
+        });
+        tagsDiv.appendChild(tag);
+      });
+      cell.appendChild(tagsDiv);
     }
 
     grid.appendChild(cell);
