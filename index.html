@@ -6,216 +6,198 @@
   <title>2026 守護女鐵人 · 三鐵計劃行事曆</title>
   <style>
     :root {
-      --purple:  #8e24aa;
-      --pink:    #d81b60;
-      --bg:      #fdf4ff;
-      --card:    #ffffff;
-      --border:  #e8c5f5;
-      --text:    #3d1a4f;
-      --muted:   #9e6bae;
+      --purple: #8e24aa; --pink: #d81b60;
+      --bg: #fdf4ff; --card: #ffffff; --border: #e8c5f5;
+      --text: #3d1a4f; --muted: #9e6bae;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
+    body { font-family: 'Noto Sans TC','Microsoft JhengHei','微軟正黑體',sans-serif; background: var(--bg); color: var(--text); }
 
     /* ── Header ── */
-    header {
-      background: linear-gradient(135deg, #6a1b9a 0%, #ad1457 100%);
-      color: #fff;
-      text-align: center;
-      padding: 52px 24px 40px;
-    }
-    header h1 { font-size: 2rem; font-weight: 800; letter-spacing: .06em; margin-bottom: 6px; }
-    header p  { font-size: 1rem; opacity: .85; letter-spacing: .08em; }
+    header { background: linear-gradient(135deg,#6a1b9a,#ad1457); color:#fff; text-align:center; padding:48px 24px 36px; }
+    header h1 { font-size:2rem; font-weight:800; letter-spacing:.06em; margin-bottom:6px; }
+    header p  { font-size:1rem; opacity:.85; letter-spacing:.08em; }
     .today-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      margin-top: 20px;
-      background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
-      border-radius: 24px; padding: 8px 22px; font-size: .9rem; letter-spacing: .04em;
+      display:inline-flex; align-items:center; gap:8px; margin-top:18px;
+      background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+      border-radius:24px; padding:8px 22px; font-size:.9rem;
     }
-    .today-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #ffeb3b; box-shadow: 0 0 6px #ffeb3b; flex-shrink: 0;
-    }
+    .today-dot { width:10px; height:10px; border-radius:50%; background:#ffeb3b; box-shadow:0 0 6px #ffeb3b; flex-shrink:0; }
 
     /* ── Main ── */
-    main { max-width: 1020px; margin: 0 auto; padding: 36px 16px 72px; }
+    main { max-width:1020px; margin:0 auto; padding:32px 16px 72px; }
 
     /* ── Legend ── */
     .legend {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      margin-bottom: 32px; padding: 16px 20px;
-      background: var(--card); border-radius: 14px;
-      border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(142,36,170,.06);
+      display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;
+      padding:14px 18px; background:var(--card); border-radius:14px;
+      border:1px solid var(--border); box-shadow:0 2px 10px rgba(142,36,170,.06);
+      align-items:center;
     }
-    .legend-item { display: flex; align-items: center; gap: 7px; font-size: .82rem; }
-    .legend-chip { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+    .legend-item { display:flex; align-items:center; gap:6px; font-size:.82rem; }
+    .legend-dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+    .legend-hint { margin-left:auto; font-size:.75rem; color:var(--muted); }
 
-    /* ── Month section ── */
-    .month-section { margin-bottom: 44px; }
-    .month-title {
-      font-size: 1.35rem; font-weight: 700; color: var(--purple);
-      border-left: 5px solid var(--pink); padding-left: 14px; margin-bottom: 14px;
+    /* ── Month ── */
+    .month-section { margin-bottom:40px; }
+    .month-title { font-size:1.3rem; font-weight:700; color:var(--purple); border-left:5px solid var(--pink); padding-left:14px; margin-bottom:12px; }
+
+    /* ── Calendar — SINGLE GRID (fixes column alignment) ── */
+    .calendar-grid {
+      display:grid;
+      grid-template-columns: repeat(7, minmax(0,1fr));  /* all columns equal */
+      background:var(--card);
+      border-radius:18px; overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:0 4px 20px rgba(142,36,170,.08);
     }
 
-    /* ── Calendar card ── */
-    .calendar-card {
-      background: var(--card); border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(142,36,170,.08);
-    }
-    .weekdays-row {
-      display: grid; grid-template-columns: repeat(7,1fr);
-      background: linear-gradient(135deg, #8e24aa, #c2185b);
-    }
+    /* Weekday header cells — first 7 children */
     .weekday-label {
-      text-align: center; padding: 11px 4px; color: #fff;
-      font-size: .82rem; font-weight: 600; letter-spacing: .03em;
+      background: linear-gradient(135deg,#8e24aa,#c2185b);
+      color:#fff; text-align:center;
+      padding:11px 4px; font-size:.82rem; font-weight:600; letter-spacing:.03em;
     }
-    .days-grid { display: grid; grid-template-columns: repeat(7,1fr); }
+
+    /* Day cells */
     .day-cell {
-      border-right: 1px solid #f3e5f5; border-bottom: 1px solid #f3e5f5;
-      min-height: 96px; padding: 7px 6px 6px;
+      border-right:1px solid #f3e5f5; border-bottom:1px solid #f3e5f5;
+      height:74px;                    /* fixed height — key to alignment */
+      padding:6px 4px 4px;
+      display:flex; flex-direction:column; align-items:center; gap:3px;
+      overflow:hidden;
     }
-    .day-cell:nth-child(7n) { border-right: none; }
-    .day-cell.empty       { background: #faf5ff; }
-    .day-cell.has-events  { background: #fef9ff; }
-    .day-cell.today       { background: #fff0fc; }
+    .day-cell:nth-child(7n) { border-right:none; }
+    .day-cell.empty   { background:#faf5ff; }
+    .day-cell.today   { background:#fff0fc; }
+    .day-cell.has-events { cursor:pointer; }
+    .day-cell.has-events:hover { background:#fef0ff; }
+    .day-cell.has-events:active { background:#fce4ff; }
 
     .day-number {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; border-radius: 50%;
-      font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: 3px;
+      display:inline-flex; align-items:center; justify-content:center;
+      width:28px; height:28px; border-radius:50%;
+      font-size:.88rem; font-weight:600; color:var(--text); flex-shrink:0;
     }
-    .day-cell.today .day-number {
-      background: linear-gradient(135deg, #8e24aa, #d81b60);
-      color: #fff; box-shadow: 0 2px 8px rgba(142,36,170,.4);
-    }
-    .today-label {
-      display: block; font-size: .62rem; color: var(--pink);
-      font-weight: 700; letter-spacing: .04em; margin-bottom: 2px;
-    }
+    /* Today */
+    .day-cell.today .day-number { background:linear-gradient(135deg,#8e24aa,#d81b60); color:#fff; box-shadow:0 2px 8px rgba(142,36,170,.4); }
+    /* Has events (not today) */
+    .day-cell.has-events:not(.today) .day-number { border:2px solid var(--purple); color:var(--purple); font-weight:700; }
 
-    /* ── Event tags ── */
-    .event-tag {
-      display: block; font-size: .68rem; border-radius: 5px;
-      padding: 2px 5px; margin-top: 3px; line-height: 1.45;
-      border-left: 3px solid transparent;
-      cursor: pointer; transition: filter .15s, transform .1s;
-      user-select: none;
-    }
-    .event-tag:hover { filter: brightness(.93); transform: translateX(1px); }
-    .tag-measure  { background: #e3f2fd; color: #0d47a1; border-color: #1e88e5; }
-    .tag-survey   { background: #f3e5f5; color: #4a148c; border-color: #8e24aa; }
-    .tag-watch    { background: #fce4ec; color: #880e4f; border-color: #d81b60; }
-    .tag-fitness  { background: #e8f5e9; color: #1b5e20; border-color: #43a047; }
-    .tag-training { background: #fff3e0; color: #bf360c; border-color: #fb8c00; }
+    .today-label { font-size:.58rem; color:var(--pink); font-weight:700; line-height:1; }
 
-    /* ── Modal overlay ── */
+    /* Event dots */
+    .event-dots { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; padding:0 2px; }
+    .event-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+    /* ── Day-sheet modal (list of events for a day) ── */
+    .sheet-overlay {
+      position:fixed; inset:0; z-index:900;
+      background:rgba(30,10,50,.5); backdrop-filter:blur(3px);
+      display:flex; align-items:flex-end; justify-content:center;
+      opacity:0; pointer-events:none; transition:opacity .22s;
+    }
+    .sheet-overlay.open { opacity:1; pointer-events:all; }
+
+    .day-sheet {
+      background:var(--card); border-radius:22px 22px 0 0;
+      width:100%; max-width:520px;
+      padding:0 0 env(safe-area-inset-bottom,16px);
+      box-shadow:0 -8px 40px rgba(0,0,0,.18);
+      transform:translateY(100%); transition:transform .26s cubic-bezier(.32,.72,0,1);
+      max-height:80vh; overflow-y:auto;
+    }
+    .sheet-overlay.open .day-sheet { transform:translateY(0); }
+
+    .sheet-handle { width:40px; height:4px; background:#ddd; border-radius:2px; margin:14px auto 0; }
+
+    .sheet-header {
+      padding:18px 20px 14px;
+      background:linear-gradient(135deg,#8e24aa,#d81b60); color:#fff;
+      margin-top:8px;
+    }
+    .sheet-date { font-size:.8rem; opacity:.85; margin-bottom:4px; }
+    .sheet-title { font-size:1.1rem; font-weight:700; }
+
+    .sheet-list { padding:8px 0 16px; }
+    .sheet-item {
+      display:flex; align-items:center; gap:14px;
+      padding:14px 20px; cursor:pointer;
+      border-bottom:1px solid #f9f0ff;
+      transition:background .12s;
+    }
+    .sheet-item:last-child { border-bottom:none; }
+    .sheet-item:hover  { background:#fdf4ff; }
+    .sheet-item:active { background:#f3e5f5; }
+    .sheet-item-bar { width:4px; height:36px; border-radius:2px; flex-shrink:0; }
+    .sheet-item-text { font-size:.97rem; font-weight:600; color:var(--text); line-height:1.4; flex:1; }
+    .sheet-item-arrow { font-size:.9rem; color:var(--muted); flex-shrink:0; }
+
+    .sheet-close-row { padding:12px 20px 4px; }
+    .sheet-close-btn {
+      width:100%; padding:12px; border:none; border-radius:12px;
+      background:#f3e5f5; color:var(--purple); font-size:.95rem; font-weight:600;
+      cursor:pointer; transition:background .15s;
+    }
+    .sheet-close-btn:hover { background:#e8cff7; }
+
+    /* ── Detail modal ── */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(30,10,50,.55); backdrop-filter: blur(3px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-      opacity: 0; pointer-events: none;
-      transition: opacity .22s ease;
+      position:fixed; inset:0; z-index:999;
+      background:rgba(30,10,50,.55); backdrop-filter:blur(3px);
+      display:flex; align-items:center; justify-content:center; padding:20px;
+      opacity:0; pointer-events:none; transition:opacity .22s;
     }
-    .modal-overlay.open { opacity: 1; pointer-events: all; }
-
-    /* ── Modal card ── */
+    .modal-overlay.open { opacity:1; pointer-events:all; }
     .modal-card {
-      background: var(--card); border-radius: 20px;
-      max-width: 460px; width: 100%;
-      box-shadow: 0 20px 60px rgba(0,0,0,.25);
-      overflow: hidden;
-      transform: scale(.94) translateY(10px);
-      transition: transform .22s ease;
+      background:var(--card); border-radius:20px;
+      max-width:460px; width:100%; max-height:85vh; overflow-y:auto;
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+      transform:scale(.94) translateY(10px); transition:transform .22s;
     }
-    .modal-overlay.open .modal-card { transform: scale(1) translateY(0); }
+    .modal-overlay.open .modal-card { transform:scale(1) translateY(0); }
 
-    .modal-header {
-      padding: 26px 24px 20px;
-      color: #fff; position: relative;
+    .modal-header { padding:24px 24px 18px; color:#fff; position:relative; }
+    .modal-badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .modal-badge {
+      font-size:.72rem; font-weight:700; letter-spacing:.05em;
+      background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.35);
+      border-radius:20px; padding:3px 12px;
     }
-    .modal-type-badge {
-      display: inline-block;
-      font-size: .72rem; font-weight: 700; letter-spacing: .06em;
-      background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35);
-      border-radius: 20px; padding: 3px 12px; margin-bottom: 10px;
-    }
-    .modal-date-badge {
-      display: inline-block; margin-left: 8px;
-      font-size: .72rem; letter-spacing: .04em;
-      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
-      border-radius: 20px; padding: 3px 12px; margin-bottom: 10px;
-    }
-    .modal-title {
-      font-size: 1.2rem; font-weight: 700; line-height: 1.4;
-      padding-right: 32px;
-    }
+    .modal-title { font-size:1.2rem; font-weight:700; line-height:1.4; padding-right:32px; }
     .modal-close {
-      position: absolute; top: 16px; right: 16px;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: rgba(255,255,255,.2); border: none;
-      color: #fff; font-size: 1rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background .15s;
+      position:absolute; top:14px; right:14px;
+      width:30px; height:30px; border-radius:50%; border:none;
+      background:rgba(255,255,255,.2); color:#fff; font-size:1rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:background .15s;
     }
-    .modal-close:hover { background: rgba(255,255,255,.35); }
-
-    .modal-body { padding: 20px 24px 26px; }
-
-    .detail-row {
-      display: flex; gap: 12px; align-items: flex-start;
-      padding: 10px 0; border-bottom: 1px solid #f3e5f5;
-    }
-    .detail-row:last-child { border-bottom: none; }
-
+    .modal-close:hover { background:rgba(255,255,255,.35); }
+    .modal-body { padding:18px 22px 24px; }
+    .detail-row { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #f3e5f5; }
+    .detail-row:last-child { border-bottom:none; }
     .detail-label {
-      flex-shrink: 0; min-width: 72px;
-      font-size: .72rem; font-weight: 700; letter-spacing: .04em;
-      color: #fff; border-radius: 6px;
-      padding: 3px 8px; text-align: center; margin-top: 1px;
+      flex-shrink:0; min-width:72px; font-size:.72rem; font-weight:700;
+      letter-spacing:.04em; color:#fff; border-radius:6px; padding:3px 8px; text-align:center; margin-top:1px;
     }
-    .detail-value {
-      font-size: .88rem; line-height: 1.6; color: var(--text); flex: 1;
-    }
-    .detail-list {
-      margin: 0; padding-left: 0; list-style: none;
-    }
-    .detail-list li {
-      position: relative; padding-left: 14px;
-      font-size: .85rem; line-height: 1.65; color: var(--text);
-    }
-    .detail-list li::before {
-      content: '·'; position: absolute; left: 2px;
-      color: var(--muted); font-size: 1.1rem; line-height: 1.3;
-    }
+    .detail-value { font-size:.9rem; line-height:1.65; color:var(--text); flex:1; }
+    .detail-list { list-style:none; padding:0; }
+    .detail-list li { position:relative; padding-left:14px; font-size:.87rem; line-height:1.7; }
+    .detail-list li::before { content:'·'; position:absolute; left:2px; color:var(--muted); font-size:1.1rem; line-height:1.3; }
 
     /* ── Footer ── */
-    footer {
-      text-align: center; padding: 24px; color: var(--muted);
-      font-size: .82rem; border-top: 1px solid var(--border); letter-spacing: .03em;
-    }
+    footer { text-align:center; padding:24px; color:var(--muted); font-size:.82rem; border-top:1px solid var(--border); }
 
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      header h1 { font-size: 1.4rem; }
-      .day-cell { min-height: 66px; padding: 4px 3px; }
-      .day-number { width: 22px; height: 22px; font-size: .78rem; }
-      .event-tag { font-size: .6rem; }
-      .month-title { font-size: 1.1rem; }
-      .modal-title { font-size: 1.05rem; }
-      .detail-label { min-width: 60px; font-size: .68rem; }
+    /* ── Desktop: slightly taller cells ── */
+    @media (min-width:600px) {
+      .day-cell { height:88px; padding:8px 6px 6px; }
+      .event-dot { width:9px; height:9px; }
+      .day-number { width:30px; height:30px; font-size:.92rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── Header ── -->
 <header>
   <h1>2026 守護女鐵人</h1>
   <p>三鐵計劃研究行事曆</p>
@@ -226,31 +208,42 @@
 </header>
 
 <main>
-  <!-- Legend -->
   <div class="legend">
-    <div class="legend-item"><div class="legend-chip" style="background:#1e88e5"></div>生理量測</div>
-    <div class="legend-item"><div class="legend-chip" style="background:#8e24aa"></div>問卷 / 記錄</div>
-    <div class="legend-item"><div class="legend-chip" style="background:#d81b60"></div>穿戴裝置</div>
-    <div class="legend-item"><div class="legend-chip" style="background:#43a047"></div>體適能檢測</div>
-    <div class="legend-item"><div class="legend-chip" style="background:#fb8c00"></div>運動課表</div>
-    <div class="legend-item" style="margin-left:auto; color:var(--muted); font-size:.78rem;">點選項目查看詳情 →</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1e88e5"></div>生理量測</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8e24aa"></div>問卷／記錄</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#d81b60"></div>穿戴裝置</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#43a047"></div>體適能檢測</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fb8c00"></div>運動課表</div>
+    <div class="legend-hint">點選有圓點的日期查看項目</div>
   </div>
-
   <div id="calendar-container"></div>
 </main>
 
-<footer>
-  © 2026 NTUST SSAT Lab &nbsp;·&nbsp; 守護女鐵人計劃
-</footer>
+<footer>© 2026 NTUST SSAT Lab · 守護女鐵人計劃</footer>
 
-<!-- ── Modal ── -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
-  <div class="modal-card" id="modal-card">
+<!-- ── Day Sheet ── -->
+<div class="sheet-overlay" id="sheet-overlay">
+  <div class="day-sheet" id="day-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-date" id="sheet-date"></div>
+      <div class="sheet-title">今日項目</div>
+    </div>
+    <div class="sheet-list" id="sheet-list"></div>
+    <div class="sheet-close-row">
+      <button class="sheet-close-btn" id="sheet-close">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Detail Modal ── -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-card">
     <div class="modal-header" id="modal-header">
-      <button class="modal-close" id="modal-close" aria-label="關閉">✕</button>
-      <div>
-        <span class="modal-type-badge" id="modal-type-badge"></span>
-        <span class="modal-date-badge" id="modal-date-badge"></span>
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-badges">
+        <span class="modal-badge" id="modal-type-badge"></span>
+        <span class="modal-badge" id="modal-date-badge"></span>
       </div>
       <div class="modal-title" id="modal-title"></div>
     </div>
@@ -259,414 +252,339 @@
 </div>
 
 <script>
-// ════════════════════════════════════════
-//  Config
-// ════════════════════════════════════════
-const TYPE_META = {
-  measure:  { label: '生理量測', from: '#1565c0', to: '#1e88e5', pill: '#1e88e5' },
-  survey:   { label: '問卷／記錄', from: '#4a148c', to: '#8e24aa', pill: '#8e24aa' },
-  watch:    { label: '穿戴裝置', from: '#880e4f', to: '#d81b60', pill: '#d81b60' },
-  fitness:  { label: '體適能檢測', from: '#1b5e20', to: '#43a047', pill: '#43a047' },
-  training: { label: '運動課表', from: '#e65100', to: '#fb8c00', pill: '#fb8c00' },
+// ══════════════════════════════════════
+//  Type metadata
+// ══════════════════════════════════════
+const TYPE = {
+  measure:  { label:'生理量測',  from:'#1565c0', to:'#1e88e5', dot:'#1e88e5', pill:'#1e88e5' },
+  survey:   { label:'問卷／記錄', from:'#4a148c', to:'#8e24aa', dot:'#8e24aa', pill:'#8e24aa' },
+  watch:    { label:'穿戴裝置',  from:'#880e4f', to:'#d81b60', dot:'#d81b60', pill:'#d81b60' },
+  fitness:  { label:'體適能檢測', from:'#1b5e20', to:'#43a047', dot:'#43a047', pill:'#43a047' },
+  training: { label:'運動課表',  from:'#e65100', to:'#fb8c00', dot:'#fb8c00', pill:'#fb8c00' },
 };
 
-// ════════════════════════════════════════
-//  Events data  (text shown on calendar + details for modal)
-// ════════════════════════════════════════
-function key(y, m, d) {
-  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-}
+// ══════════════════════════════════════
+//  Events
+// ══════════════════════════════════════
+function key(y,m,d){ return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
 
 const EVENTS = {
   [key(2026,4,20)]: [
-    {
-      text: '「身體組成量測」預約開放',
-      type: 'measure',
-      details: [
-        { label: '預約方式', value: '官方 Line → 點選「身體組成預約」' },
-        { label: '預約時間', value: '4/21 起開放預約' },
-        { label: '量測地點', value: '臺科大體育館 S103' },
-      ]
-    },
-    {
-      text: '「排卵試紙」拿取 & 回報開始',
-      type: 'measure',
-      details: [
-        { label: '拿取地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '拿取注意', value: '建議於經期來之前拿取；如不夠可聯繫我們補領（可量身體組成時順便拿取）' },
-        { label: '回報方式', value: '官方 Line → 點選「排卵試紙回報」' },
-        { label: '回報注意', value: [
-            '請於每月經期結束後第三天開始量測',
-            '觀察從無線 → 兩條線 → 無線的變化',
-            '原則上累積回報七天，該七天每天都需回報',
-          ]
-        },
-      ]
-    },
-    {
-      text: '「舌溫計」拿取 & 回報開始',
-      type: 'measure',
-      details: [
-        { label: '拿取地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '拿取注意', value: '建議盡快拿取；如不夠可聯繫我們補領（可量身體組成時順便拿取）' },
-        { label: '回報方式', value: '官方 Line → 點選「每日舌溫回報」' },
-        { label: '回報注意', value: '請每天早上起床後立即量測，量測完畢後即時回報' },
-      ]
-    },
-    {
-      text: '「運動經驗記錄表」填寫開始',
-      type: 'survey',
-      details: [
-        { label: '填寫方式', value: '官方 Line → 點選「運動經驗記錄表」' },
-        { label: '注意事項', value: '請務必在預約「體適能前測」之前完成填寫' },
-      ]
-    },
+    { text:'「身體組成量測」預約開放', type:'measure', details:[
+      { label:'預約方式', value:'官方 Line → 點選「身體組成預約」' },
+      { label:'預約時間', value:'4/21 起開放預約' },
+      { label:'量測地點', value:'臺科大體育館 S103' },
+    ]},
+    { text:'「排卵試紙」拿取 & 回報開始', type:'measure', details:[
+      { label:'拿取地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'拿取注意', value:'建議於經期來之前拿取；如不夠可聯繫我們補領（可量身體組成時順便拿取）' },
+      { label:'回報方式', value:'官方 Line → 點選「排卵試紙回報」' },
+      { label:'回報注意', value:['請於每月經期結束後第三天開始量測','觀察從無線 → 兩條線 → 無線的變化','原則上累積回報七天，該七天每天都需回報'] },
+    ]},
+    { text:'「舌溫計」拿取 & 回報開始', type:'measure', details:[
+      { label:'拿取地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'拿取注意', value:'建議盡快拿取；如不夠可聯繫我們補領（可量身體組成時順便拿取）' },
+      { label:'回報方式', value:'官方 Line → 點選「每日舌溫回報」' },
+      { label:'回報注意', value:'請每天早上起床後立即量測，量測完畢後即時回報' },
+    ]},
+    { text:'「運動經驗記錄表」填寫開始', type:'survey', details:[
+      { label:'填寫方式', value:'官方 Line → 點選「運動經驗記錄表」' },
+      { label:'注意事項', value:'請務必在預約「體適能前測」之前完成填寫' },
+    ]},
   ],
-
   [key(2026,4,21)]: [
-    {
-      text: '「身體組成量測」檢測開始',
-      type: 'measure',
-      details: [
-        { label: '量測地點', value: '臺科大體育館 S103' },
-        { label: '注意事項', value: '可順便領取排卵試紙、舌溫計' },
-      ]
-    },
+    { text:'「身體組成量測」檢測開始', type:'measure', details:[
+      { label:'量測地點', value:'臺科大體育館 S103' },
+      { label:'注意事項', value:'可順便領取排卵試紙、舌溫計' },
+    ]},
   ],
-
   [key(2026,4,22)]: [
-    {
-      text: '「體適能前測」預約開放',
-      type: 'fitness',
-      details: [
-        { label: '預約方式', value: '官方 Line → 點選「體適能檢測預約」，選擇欲預約項目' },
-        { label: '預約時間', value: '4/27 起開放預約' },
-        { label: '量測地點', value: '臺科大研揚大樓 Tr909 或體育館游泳池' },
-        { label: '注意事項', value: '預約前請確認已完成「運動經驗記錄表」填寫' },
-      ]
-    },
+    { text:'「體適能前測」預約開放', type:'fitness', details:[
+      { label:'預約方式', value:'官方 Line → 點選「體適能檢測預約」，選擇欲預約項目' },
+      { label:'預約時間', value:'4/27 起開放預約' },
+      { label:'量測地點', value:'臺科大研揚大樓 Tr909 或體育館游泳池' },
+      { label:'注意事項', value:'預約前請確認已完成「運動經驗記錄表」填寫' },
+    ]},
   ],
-
   [key(2026,4,27)]: [
-    {
-      text: '「體適能前測」開始',
-      type: 'fitness',
-      details: [
-        { label: '注意事項', value: '量測持續至 5 月底結束，請注意預約時間' },
-      ]
-    },
+    { text:'「體適能前測」開始', type:'fitness', details:[
+      { label:'注意事項', value:'量測持續至 5 月底結束，請注意預約時間' },
+    ]},
   ],
-
   [key(2026,5,11)]: [
-    {
-      text: '「Axivity」手錶穿戴開始（計 7 天）',
-      type: 'watch',
-      details: [
-        { label: '拿取地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '注意事項', value: [
-            '5/22 前須完成穿戴',
-            '請於 5/11～5/22 期間自行選擇連續七天配戴',
-            '配戴完畢後請交還給我們',
-          ]
-        },
-      ]
-    },
+    { text:'「Axivity」手錶穿戴開始（計 7 天）', type:'watch', details:[
+      { label:'拿取地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'注意事項', value:['5/22 前須完成穿戴','請於 5/11～5/22 期間自行選擇連續七天配戴','配戴完畢後請交還給我們'] },
+    ]},
   ],
-
   [key(2026,5,20)]: [
-    {
-      text: '「Garmin」手錶配戴開始',
-      type: 'watch',
-      details: [
-        { label: '拿取地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '注意事項', value: '僅提供給尚無 Garmin 手錶的參與者，持續進行運動監控' },
-      ]
-    },
-    {
-      text: '「TrainingPeaks」註冊開始',
-      type: 'survey',
-      details: [
-        { label: '注意事項', value: '請留意 Line 群組通知，屆時將發放使用教學及註冊相關資訊' },
-      ]
-    },
+    { text:'「Garmin」手錶配戴開始', type:'watch', details:[
+      { label:'拿取地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'注意事項', value:'僅提供給尚無 Garmin 手錶的參與者，持續進行運動監控' },
+    ]},
+    { text:'「TrainingPeaks」註冊開始', type:'survey', details:[
+      { label:'注意事項', value:'請留意 Line 群組通知，屆時將發放使用教學及註冊相關資訊' },
+    ]},
   ],
-
   [key(2026,5,22)]: [
-    {
-      text: '「Axivity」手錶穿戴結束',
-      type: 'watch',
-      details: [
-        { label: '交還地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '注意事項', value: '配戴完畢後請盡快交還' },
-      ]
-    },
+    { text:'「Axivity」手錶穿戴結束', type:'watch', details:[
+      { label:'交還地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'注意事項', value:'配戴完畢後請盡快交還' },
+    ]},
   ],
-
   [key(2026,6,1)]: [
-    {
-      text: '「運動健康問卷」填寫開始',
-      type: 'survey',
-      details: [
-        { label: '填寫方式', value: '官方 Line → 點選「運動健康問卷」' },
-        { label: '填寫時機', value: [
-            '① 經期第一天',
-            '② 經期結束當天',
-            '③ 排卵試紙兩條線最深的那天',
-            '（亦可從 4 月起先熟悉填寫流程）',
-          ]
-        },
-      ]
-    },
-    {
-      text: '「運動課表介入」開始',
-      type: 'training',
-      details: [
-        { label: '注意事項', value: '請依照課表安排進行訓練；如有疑問請聯繫研究團隊' },
-      ]
-    },
+    { text:'「運動健康問卷」填寫開始', type:'survey', details:[
+      { label:'填寫方式', value:'官方 Line → 點選「運動健康問卷」' },
+      { label:'填寫時機', value:['① 經期第一天','② 經期結束當天','③ 排卵試紙兩條線最深的那天','（亦可從 4 月起先熟悉填寫流程）'] },
+    ]},
+    { text:'「運動課表介入」開始', type:'training', details:[
+      { label:'注意事項', value:'請依照課表安排進行訓練；如有疑問請聯繫研究團隊' },
+    ]},
   ],
-
   [key(2026,6,8)]: [
-    {
-      text: '「Axivity」手錶穿戴開始（計 7 天）',
-      type: 'watch',
-      details: [
-        { label: '拿取地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '注意事項', value: '自 6/8 起連續七天配戴，配戴完畢後交還' },
-      ]
-    },
+    { text:'「Axivity」手錶穿戴開始（計 7 天）', type:'watch', details:[
+      { label:'拿取地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'注意事項', value:'自 6/8 起連續七天配戴，配戴完畢後交還' },
+    ]},
   ],
-
   [key(2026,7,20)]: [
-    {
-      text: '「體適能後測」預約開放',
-      type: 'fitness',
-      details: [
-        { label: '預約方式', value: '官方 Line → 點選「體適能檢測預約」' },
-        { label: '預約時間', value: '8/3 起開放預約' },
-      ]
-    },
+    { text:'「體適能後測」預約開放', type:'fitness', details:[
+      { label:'預約方式', value:'官方 Line → 點選「體適能檢測預約」' },
+      { label:'預約時間', value:'8/3 起開放預約' },
+    ]},
   ],
-
   [key(2026,7,24)]: [
-    {
-      text: '「Axivity」手錶穿戴結束',
-      type: 'watch',
-      details: [
-        { label: '交還地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-      ]
-    },
+    { text:'「Axivity」手錶穿戴結束', type:'watch', details:[
+      { label:'交還地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+    ]},
   ],
-
   [key(2026,8,3)]: [
-    {
-      text: '「體適能後測」開始',
-      type: 'fitness',
-      details: [
-        { label: '注意事項', value: '請依預約時間前往檢測' },
-      ]
-    },
-    {
-      text: '「Axivity」手錶穿戴開始（計 7 天）',
-      type: 'watch',
-      details: [
-        { label: '拿取地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-        { label: '注意事項', value: '自 8/3 起連續七天配戴，配戴完畢後交還' },
-      ]
-    },
+    { text:'「體適能後測」開始', type:'fitness', details:[
+      { label:'注意事項', value:'請依預約時間前往檢測' },
+    ]},
+    { text:'「Axivity」手錶穿戴開始（計 7 天）', type:'watch', details:[
+      { label:'拿取地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+      { label:'注意事項', value:'自 8/3 起連續七天配戴，配戴完畢後交還' },
+    ]},
   ],
-
   [key(2026,8,21)]: [
-    {
-      text: '「Axivity」手錶穿戴結束',
-      type: 'watch',
-      details: [
-        { label: '交還地點', value: '臺科大研揚大樓 Tr909 或體育館 S103' },
-      ]
-    },
+    { text:'「Axivity」手錶穿戴結束', type:'watch', details:[
+      { label:'交還地點', value:'臺科大研揚大樓 Tr909 或體育館 S103' },
+    ]},
   ],
 };
 
-// ════════════════════════════════════════
-//  Calendar render
-// ════════════════════════════════════════
+// ══════════════════════════════════════
+//  Render calendar
+// ══════════════════════════════════════
 const today = new Date();
 document.getElementById('today-display').textContent =
   `今天：${today.getFullYear()} 年 ${today.getMonth()+1} 月 ${today.getDate()} 日`;
 
 const MONTHS = [
-  { year:2026, month:4, name:'四月' },
-  { year:2026, month:5, name:'五月' },
-  { year:2026, month:6, name:'六月' },
-  { year:2026, month:7, name:'七月' },
-  { year:2026, month:8, name:'八月' },
+  {year:2026,month:4,name:'四月'},
+  {year:2026,month:5,name:'五月'},
+  {year:2026,month:6,name:'六月'},
+  {year:2026,month:7,name:'七月'},
+  {year:2026,month:8,name:'八月'},
 ];
 const WEEK_LABELS = ['週一','週二','週三','週四','週五','週六','週日'];
-const MONTH_NAMES_TW = ['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
 
-function renderMonth({ year, month, name }) {
+function renderMonth({year,month,name}){
   const jsMonth = month - 1;
-  const firstDay = new Date(year, jsMonth, 1);
-  const daysInMonth = new Date(year, jsMonth + 1, 0).getDate();
-  const startOffset = (firstDay.getDay() + 6) % 7;
+  const firstDay = new Date(year,jsMonth,1);
+  const daysInMonth = new Date(year,jsMonth+1,0).getDate();
+  const startOffset = (firstDay.getDay()+6)%7;
 
   const section = document.createElement('div');
   section.className = 'month-section';
 
-  const title = document.createElement('h2');
-  title.className = 'month-title';
-  title.textContent = `${year} 年 ${name}`;
-  section.appendChild(title);
+  const h2 = document.createElement('h2');
+  h2.className = 'month-title';
+  h2.textContent = `${year} 年 ${name}`;
+  section.appendChild(h2);
 
-  const card = document.createElement('div');
-  card.className = 'calendar-card';
+  // Single grid for both header labels and day cells
+  const grid = document.createElement('div');
+  grid.className = 'calendar-grid';
 
-  // Weekday header
-  const wRow = document.createElement('div');
-  wRow.className = 'weekdays-row';
+  // ── Row 0: Weekday labels ──
   WEEK_LABELS.forEach(lbl => {
     const wd = document.createElement('div');
     wd.className = 'weekday-label';
     wd.textContent = lbl;
-    wRow.appendChild(wd);
+    grid.appendChild(wd);
   });
-  card.appendChild(wRow);
 
-  // Days grid
-  const dGrid = document.createElement('div');
-  dGrid.className = 'days-grid';
-
-  for (let i = 0; i < startOffset; i++) {
+  // ── Leading empty cells ──
+  for(let i=0;i<startOffset;i++){
     const e = document.createElement('div');
     e.className = 'day-cell empty';
-    dGrid.appendChild(e);
+    grid.appendChild(e);
   }
 
-  for (let d = 1; d <= daysInMonth; d++) {
+  // ── Day cells ──
+  for(let d=1;d<=daysInMonth;d++){
     const cell = document.createElement('div');
     cell.className = 'day-cell';
 
-    const evKey = key(year, month, d);
-    const evList = EVENTS[evKey] || [];
-    const isToday = today.getFullYear() === year &&
-                    today.getMonth()    === jsMonth &&
-                    today.getDate()     === d;
+    const evKey = key(year,month,d);
+    const evList = EVENTS[evKey]||[];
+    const isToday = today.getFullYear()===year && today.getMonth()===jsMonth && today.getDate()===d;
 
-    if (evList.length > 0) cell.classList.add('has-events');
-    if (isToday)           cell.classList.add('today');
+    if(evList.length>0) cell.classList.add('has-events');
+    if(isToday) cell.classList.add('today');
 
+    // Day number
     const num = document.createElement('span');
     num.className = 'day-number';
     num.textContent = d;
     cell.appendChild(num);
 
-    if (isToday) {
+    if(isToday){
       const lbl = document.createElement('span');
       lbl.className = 'today-label';
       lbl.textContent = '今天';
       cell.appendChild(lbl);
     }
 
-    evList.forEach(ev => {
-      const tag = document.createElement('span');
-      tag.className = `event-tag tag-${ev.type}`;
-      tag.textContent = ev.text;
-      // Store event data for modal
-      tag.dataset.eventKey = evKey;
-      tag.dataset.eventIdx = evList.indexOf(ev);
-      tag.addEventListener('click', e => {
-        e.stopPropagation();
-        openModal(ev, month, d);
+    // Colored dots (one per event)
+    if(evList.length>0){
+      const dots = document.createElement('div');
+      dots.className = 'event-dots';
+      evList.forEach(ev => {
+        const dot = document.createElement('span');
+        dot.className = 'event-dot';
+        dot.style.background = TYPE[ev.type].dot;
+        dots.appendChild(dot);
       });
-      cell.appendChild(tag);
-    });
+      cell.appendChild(dots);
 
-    dGrid.appendChild(cell);
+      // Click → day sheet
+      cell.addEventListener('click', () => openSheet(evList, month, d));
+    }
+
+    grid.appendChild(cell);
   }
 
+  // ── Trailing empty cells ──
   const total = startOffset + daysInMonth;
-  const trail = (7 - (total % 7)) % 7;
-  for (let i = 0; i < trail; i++) {
+  const trail = (7-(total%7))%7;
+  for(let i=0;i<trail;i++){
     const e = document.createElement('div');
     e.className = 'day-cell empty';
-    dGrid.appendChild(e);
+    grid.appendChild(e);
   }
 
-  card.appendChild(dGrid);
-  section.appendChild(card);
+  section.appendChild(grid);
   return section;
 }
 
-const container = document.getElementById('calendar-container');
-MONTHS.forEach(m => container.appendChild(renderMonth(m)));
+document.getElementById('calendar-container').append(
+  ...MONTHS.map(renderMonth)
+);
 
-// ════════════════════════════════════════
-//  Modal logic
-// ════════════════════════════════════════
-const overlay   = document.getElementById('modal-overlay');
-const header    = document.getElementById('modal-header');
-const typeBadge = document.getElementById('modal-type-badge');
-const dateBadge = document.getElementById('modal-date-badge');
-const titleEl   = document.getElementById('modal-title');
-const bodyEl    = document.getElementById('modal-body');
+// ══════════════════════════════════════
+//  Day Sheet
+// ══════════════════════════════════════
+const sheetOverlay = document.getElementById('sheet-overlay');
+const sheetDate    = document.getElementById('sheet-date');
+const sheetList    = document.getElementById('sheet-list');
+const MONTH_TW = ['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
 
-function openModal(ev, month, day) {
-  const meta = TYPE_META[ev.type];
+function openSheet(evList, month, day){
+  sheetDate.textContent = `${MONTH_TW[month]} 月 ${day} 日`;
+  sheetList.innerHTML = '';
 
-  // Header gradient
-  header.style.background = `linear-gradient(135deg, ${meta.from}, ${meta.to})`;
+  evList.forEach(ev => {
+    const meta = TYPE[ev.type];
+    const item = document.createElement('div');
+    item.className = 'sheet-item';
 
-  // Badges
-  typeBadge.textContent = meta.label;
-  dateBadge.textContent = `${month} 月 ${day} 日`;
+    const bar = document.createElement('div');
+    bar.className = 'sheet-item-bar';
+    bar.style.background = `linear-gradient(180deg,${meta.from},${meta.to})`;
 
-  // Title
-  titleEl.textContent = ev.text;
+    const text = document.createElement('div');
+    text.className = 'sheet-item-text';
+    text.textContent = ev.text;
 
-  // Body
-  bodyEl.innerHTML = '';
-  (ev.details || []).forEach(row => {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'detail-row';
+    const arrow = document.createElement('div');
+    arrow.className = 'sheet-item-arrow';
+    arrow.textContent = '›';
 
-    const labelEl = document.createElement('span');
-    labelEl.className = 'detail-label';
-    labelEl.style.background = meta.pill;
-    labelEl.textContent = row.label;
-    rowEl.appendChild(labelEl);
-
-    const valueEl = document.createElement('div');
-    valueEl.className = 'detail-value';
-
-    if (Array.isArray(row.value)) {
-      const ul = document.createElement('ul');
-      ul.className = 'detail-list';
-      row.value.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        ul.appendChild(li);
-      });
-      valueEl.appendChild(ul);
-    } else {
-      valueEl.textContent = row.value;
-    }
-
-    rowEl.appendChild(valueEl);
-    bodyEl.appendChild(rowEl);
+    item.append(bar, text, arrow);
+    item.addEventListener('click', e => {
+      e.stopPropagation();
+      closeSheet();
+      setTimeout(() => openModal(ev, month, day), 180);
+    });
+    sheetList.appendChild(item);
   });
 
-  overlay.classList.add('open');
+  sheetOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function closeModal() {
-  overlay.classList.remove('open');
+function closeSheet(){
+  sheetOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('sheet-close').addEventListener('click', closeSheet);
+sheetOverlay.addEventListener('click', e => { if(e.target===sheetOverlay) closeSheet(); });
+
+// ══════════════════════════════════════
+//  Detail Modal
+// ══════════════════════════════════════
+const modalOverlay = document.getElementById('modal-overlay');
+const modalHeader  = document.getElementById('modal-header');
+
+function openModal(ev, month, day){
+  const meta = TYPE[ev.type];
+  modalHeader.style.background = `linear-gradient(135deg,${meta.from},${meta.to})`;
+  document.getElementById('modal-type-badge').textContent = meta.label;
+  document.getElementById('modal-date-badge').textContent = `${month} 月 ${day} 日`;
+  document.getElementById('modal-title').textContent = ev.text;
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = '';
+  (ev.details||[]).forEach(row => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'detail-row';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'detail-label';
+    lbl.style.background = meta.pill;
+    lbl.textContent = row.label;
+
+    const val = document.createElement('div');
+    val.className = 'detail-value';
+    if(Array.isArray(row.value)){
+      const ul = document.createElement('ul');
+      ul.className = 'detail-list';
+      row.value.forEach(v => { const li=document.createElement('li'); li.textContent=v; ul.appendChild(li); });
+      val.appendChild(ul);
+    } else {
+      val.textContent = row.value;
+    }
+
+    rowEl.append(lbl, val);
+    body.appendChild(rowEl);
+  });
+
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  modalOverlay.classList.remove('open');
   document.body.style.overflow = '';
 }
 
 document.getElementById('modal-close').addEventListener('click', closeModal);
-overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+modalOverlay.addEventListener('click', e => { if(e.target===modalOverlay) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeModal(); closeSheet(); } });
 </script>
 </body>
 </html>
